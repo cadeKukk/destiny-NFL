@@ -4,11 +4,11 @@ Python scripts from June 2025 that collect NFL.com's 2025 first-round mock draft
 
 ## Saved output
 
-![Bucky Brooks' first pick card as captured from NFL.com: Tennessee Titans select Cam Ward, QB, Miami](processed/complete_screenshots/Bucky%20Brooks_pick_1.png)
+![The top of the saved Word document: the title "NFL.com 2025 Mock Draft Screenshots", the line "7 Authors • 231 Screenshots • Top 32 Picks Each • Analysis Included", Bucky Brooks' article header, then his picks 1 to 4 (Titans: Cam Ward, Browns: Travis Hunter, Giants: Abdul Carter, Patriots: Will Campbell) as captured pick cards, each with his analysis in italics underneath](docs/word-output.png)
 
-This image is one of the 362 captures in `processed/complete_screenshots/`. It shows the source material collected for the 2025 mock-draft documents, not current draft predictions. NFL.com owns the captured article content and imagery.
+The top of [`processed/NFL_COMPLETE_20250608_170704.docx`](processed/NFL_COMPLETE_20250608_170704.docx), the June 8, 2025 output, as macOS Quick Look renders it. For each of the 7 analysts (Bucky Brooks, Daniel Jeremiah, Charles Davis, Eric Edholm, Dan Parr, Gennaro Filice and Marc Ross) it holds a capture of the article's header, then 32 pick cards, each with the analyst's write-up for that pick underneath: 231 images in all. Download it to see the rest without rerunning anything.
 
-[Download a completed Word document](processed/NFL_COMPLETE_20250608_170704.docx) to see the June 8, 2025 output without rerunning anything: 7 analysts, a screenshot of each pick and the analysis text below it. The [saved source page](ref/Bucky%20Brooks%202025%20NFL%20mock%20draft%204.0_%20Steelers%20land%20Shedeur%20Sanders%3B%20Cowboys%2C%20Broncos%20select%20RBs.html) (and a [PDF](ref/Bucky%20Brooks%202025%20NFL%20mock%20draft%204.0%3A%20Steelers%20land%20Shedeur%20Sanders%3B%20Cowboys%2C%20Broncos%20select%20RBs.pdf) of it) is included for comparison.
+The individual captures are in `processed/complete_screenshots/` (362 PNGs, such as [Bucky Brooks' first pick](processed/complete_screenshots/Bucky%20Brooks_pick_1.png)). They show the source material collected for the 2025 mock-draft documents, not current draft predictions. NFL.com owns the captured article content and imagery. The [saved source page](ref/Bucky%20Brooks%202025%20NFL%20mock%20draft%204.0_%20Steelers%20land%20Shedeur%20Sanders%3B%20Cowboys%2C%20Broncos%20select%20RBs.html) (and a [PDF](ref/Bucky%20Brooks%202025%20NFL%20mock%20draft%204.0%3A%20Steelers%20land%20Shedeur%20Sanders%3B%20Cowboys%2C%20Broncos%20select%20RBs.pdf) of it) is included for comparison.
 
 ## How it fits together
 
@@ -77,5 +77,6 @@ The screenshot tools and ranking analyzers each carry their own dictionary of an
 ├── run_scraper.py, run_enhanced_scraper.py, test_scraper.py
 ├── requirements.txt
 ├── processed/                  # saved June 2025 Word documents and pick screenshots
+├── docs/word-output.png        # the README image above
 └── ref/                        # one NFL.com article saved as HTML and PDF
 ```

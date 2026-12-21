@@ -32,7 +32,7 @@ class NFLMockDraftScraper:
             "Bucky Brooks",
             "SI Contributors",
             "Mike Band",
-            "Lance Zierlien",
+            "Lance Zierlein",
             "Gennaro Filice",
             "Eric Edholm",
             "Daniel Jeremiah",
@@ -203,14 +203,24 @@ class NFLMockDraftScraper:
         for draft in mock_drafts:
             author = draft['author']
             
-            # Check if author matches any of our target authors (case insensitive)
-            for target_author in self.target_authors:
-                if target_author.lower() in author.lower() or \
-                   any(word in author.lower() for word in target_author.lower().split()):
-                    filtered_drafts.append(draft)
-                    break
+            if any(self.author_matches(target_author, author) for target_author in self.target_authors):
+                filtered_drafts.append(draft)
                     
         return filtered_drafts
+
+    @staticmethod
+    def author_matches(target_author, author):
+        """True when the whole target name appears in the author line.
+
+        The name is matched case-insensitively and must not run on into
+        another word: "Dan Parr" matches "Dan Parr" but not "Dan Parrish",
+        and "Eric Edholm" never matches "Frederick". A capital letter right
+        after the name still counts as a boundary, because NFL.com's author
+        link can read "Bucky BrooksNFL.com Analyst".
+        """
+        name = r'\s+'.join(re.escape(word) for word in target_author.split())
+        pattern = r'(?<![A-Za-z])(?i:' + name + r')(?![a-z])'
+        return re.search(pattern, author) is not None
     
     def create_word_document(self, mock_drafts, output_path):
         """Create a Word document with the mock draft data"""

@@ -45,12 +45,20 @@ Starting from Bucky Brooks' mock draft 3.0 (the URL is in `main()`), it:
 
 1. collects every link on that page whose text or address mentions 2025, mock and draft,
 2. reads each article's title, author and date,
-3. keeps the drafts whose author matches the `target_authors` list in `NFLMockDraftScraper.__init__`: Charles Davis, Chad Reuter, Bucky Brooks, SI Contributors, Mike Band, Lance Zierlien (spelled that way in the code), Gennaro Filice, Eric Edholm, Daniel Jeremiah, Dan Parr and Cynthia Frelund. A draft also passes when any single word of a listed name appears anywhere in its author line, even inside another word, so the filter is looser than the list: "eric" (Eric Edholm) is inside Frederick, "si" (SI Contributors) is inside Simms, and any Dan, Davis, Charles or Mike passes. In a run on December 21, 2026 that let nothing extra through: of the ten mock drafts the start page links to, the nine by listed analysts were kept (Bucky Brooks has two) and Marc Ross's was dropped. Lance Zierlein's draft passes only through "Lance". [PR #2](https://github.com/cadeKukk/destiny-NFL/pull/2) makes the filter match whole names.
+3. keeps the drafts whose author matches the `target_authors` list in `NFLMockDraftScraper.__init__`: Charles Davis, Chad Reuter, Bucky Brooks, SI Contributors, Mike Band, Lance Zierlein, Gennaro Filice, Eric Edholm, Daniel Jeremiah, Dan Parr and Cynthia Frelund. A listed name has to appear whole in the author line, in any case: "Dan Parr" doesn't match Dan Parrish, and a shared first or last name (another Charles or Davis) isn't enough. A capital letter straight after the name still counts as its end, because NFL.com's author link can read "Bucky BrooksNFL.com Analyst". In a run on December 21, 2026, of the ten mock drafts the start page links to, the nine by listed analysts were kept (Bucky Brooks has two) and Marc Ross's was dropped.
 4. writes `processed/NFL_Mock_Drafts_2025_YYYYMMDD_HHMMSS.docx`: a title page, a list of the drafts, then each draft's title, date, URL and a table of pick, team, player, position and school.
 
 `extract_draft_picks()` looks for picks written as numbered paragraphs (`1. Team - Player, Position, School`) or as HTML tables. NFL.com shows picks as cards instead, so in a run on November 13, 2026 the scraper found the nine analysts' articles but every draft came out as "No draft picks found or extracted." [PR #1](https://github.com/cadeKukk/destiny-NFL/pull/1) adds a parser for the cards.
 
 `run_scraper.py` runs the same scraper with more progress output and, if it throws, writes a fallback document with sample data. `test_scraper.py` runs it once and prints the pick count per draft; it makes the same network requests and isn't a unit test.
+
+## Tests
+
+`tests/` holds unit tests for the text scraper's author filter. They use the standard library's `unittest`, need the packages in `requirements.txt` (the scraper imports them) and make no network requests:
+
+```bash
+python -m unittest discover -s tests
+```
 
 ## Which script does what
 
@@ -75,6 +83,7 @@ The screenshot tools and ranking analyzers each carry their own dictionary of an
 ├── nfl_player_ranking_*.py     # pick-frequency rankings
 ├── create_*.py, *_layout_*.py  # Word layout experiments
 ├── run_scraper.py, run_enhanced_scraper.py, test_scraper.py
+├── tests/                      # unit tests for the author filter
 ├── requirements.txt
 ├── processed/                  # saved June 2025 Word documents and pick screenshots
 ├── docs/word-output.png        # the README image above
